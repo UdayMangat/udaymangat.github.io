@@ -12,3 +12,35 @@
 
 .about-grid .skillgrid { align-self: start; }
 .about-bio p:last-child { margin-bottom: 0; }
+
+.about-intro,
+.about-story {
+  display: grid;
+  gap: clamp(24px, 4.5vw, 60px);
+}
+.about-intro {
+  grid-template-columns: minmax(0, 620px) minmax(0, 250px);
+  align-items: center;
+  justify-content: space-between;
+}
+.about-intro .intro { margin-bottom: 0; }
+.about-portrait,
+.about-workshop {
+  width: 100%;
+  height: auto;
+}
+.about-portrait { border-radius: 50%; }
+.about-story {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+}
+.about-workshop { border-radius: var(--radius); }
+
+@media (max-width: 680px) {
+  .about-intro,
+  .about-story { grid-template-columns: 1fr; }
+  .about-portrait {
+    width: min(100%, 180px);
+    justify-self: center;
+  }
+}
